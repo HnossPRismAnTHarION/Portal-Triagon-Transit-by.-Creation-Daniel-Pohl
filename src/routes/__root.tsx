@@ -11,6 +11,10 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { supabase } from "@/integrations/supabase/client";
+import { Toaster } from "sonner";
+import LoginGate from "@/components/login-gate";
+import { useSandboxGuard } from "@/hooks/use-sandbox-guard";
 
 function NotFoundComponent() {
   return (
@@ -77,14 +81,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Triagon Transit — Peace for the World" },
+      {
+        name: "description",
+        content:
+          "Triagon Transit portal: expert vision and pledges for this and the next generation. Partner and corporation requests, admin triage, and the Giving 4th pledge.",
+      },
+      { name: "author", content: "Daniel Pohl" },
+      { property: "og:title", content: "Triagon Transit — Peace for the World" },
+      {
+        property: "og:description",
+        content:
+          "Future 4 Reality 2 Back 4 Future. Expert Vision & Pledges portal for institutions, partners, and corporations.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -116,11 +127,33 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <RootInner />
+      <Toaster theme="dark" richColors position="top-center" />
     </QueryClientProvider>
+  );
+}
+
+function RootInner() {
+  const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  // Connecting Sandbox Guard — heuristics run app-wide in production only.
+  // (Disabled in dev/preview to avoid tripping on HMR + editor iframe events.)
+  useSandboxGuard(import.meta.env.PROD, queryClient);
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      router.invalidate();
+      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
+
+  return (
+    <LoginGate>
+      <Outlet />
+    </LoginGate>
   );
 }
