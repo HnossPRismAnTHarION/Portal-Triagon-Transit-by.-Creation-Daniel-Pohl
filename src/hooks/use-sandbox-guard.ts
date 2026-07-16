@@ -3,12 +3,11 @@
  * `triggerCollapse` when the threshold is exceeded.
  */
 import { useEffect, useRef, useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import type { QueryClient } from "@tanstack/react-query";
 import { startHeuristics, type HeuristicsState } from "@/lib/sandbox-guard/heuristics";
 import { triggerCollapse } from "@/lib/sandbox-guard/collapse";
 
-export function useSandboxGuard(enabled: boolean = true) {
-  const queryClient = useQueryClient();
+export function useSandboxGuard(enabled: boolean = true, queryClient?: QueryClient) {
   const [state, setState] = useState<HeuristicsState>({
     score: 0,
     events: 0,

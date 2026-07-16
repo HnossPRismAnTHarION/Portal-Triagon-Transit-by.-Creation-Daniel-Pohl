@@ -127,10 +127,20 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  return (
+    <QueryClientProvider client={queryClient}>
+      <RootInner />
+      <Toaster theme="dark" richColors position="top-center" />
+    </QueryClientProvider>
+  );
+}
+
+function RootInner() {
+  const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   // Connecting Sandbox Guard — heuristics run app-wide in production only.
   // (Disabled in dev/preview to avoid tripping on HMR + editor iframe events.)
-  useSandboxGuard(import.meta.env.PROD);
+  useSandboxGuard(import.meta.env.PROD, queryClient);
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
@@ -142,12 +152,8 @@ function RootComponent() {
   }, [router, queryClient]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <LoginGate>
-        <Outlet />
-      </LoginGate>
-      <Toaster theme="dark" richColors position="top-center" />
-    </QueryClientProvider>
+    <LoginGate>
+      <Outlet />
+    </LoginGate>
   );
 }
