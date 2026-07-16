@@ -348,6 +348,9 @@ function SandboxPage() {
           </div>
         </header>
 
+        <GuardStatusPanel />
+
+
         <section className="mt-8 flex gap-3 rounded-xl border border-primary/30 bg-primary/5 p-5">
           <Info className="h-5 w-5 shrink-0 text-primary" />
           <div className="text-sm text-muted-foreground">
