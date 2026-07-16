@@ -128,9 +128,9 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
-  // Connecting Sandbox Guard — heuristics run app-wide; a collapse triggers
-  // a hard refresh with fresh handshake coordinates.
-  useSandboxGuard(true);
+  // Connecting Sandbox Guard — heuristics run app-wide in production only.
+  // (Disabled in dev/preview to avoid tripping on HMR + editor iframe events.)
+  useSandboxGuard(import.meta.env.PROD);
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
