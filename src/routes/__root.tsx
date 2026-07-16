@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "sonner";
 import LoginGate from "@/components/login-gate";
+import { useSandboxGuard } from "@/hooks/use-sandbox-guard";
 
 function NotFoundComponent() {
   return (
@@ -127,6 +128,9 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  // Connecting Sandbox Guard — heuristics run app-wide; a collapse triggers
+  // a hard refresh with fresh handshake coordinates.
+  useSandboxGuard(true);
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {

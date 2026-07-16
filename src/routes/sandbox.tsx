@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Cpu, Terminal, FileCode, Copy, Check, Info, ExternalLink, Youtube } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { Cpu, Terminal, FileCode, Copy, Check, Info, ExternalLink, Youtube, ShieldAlert } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { useSandboxGuard } from "@/hooks/use-sandbox-guard";
+import { sandboxCurrentCoordinate } from "@/lib/sandbox-guard.functions";
 
 export const Route = createFileRoute("/sandbox")({
   component: SandboxPage,
@@ -210,6 +213,100 @@ function CodeBlock({
         <code>{code}</code>
       </pre>
     </div>
+  );
+}
+
+function GuardStatusPanel() {
+  const { state, reset } = useSandboxGuard(true);
+  const fetchCoord = useServerFn(sandboxCurrentCoordinate);
+  const [slot, setSlot] = useState<{ token: string; expiresAt: number } | null>(null);
+  const [countdown, setCountdown] = useState(0);
+
+  useEffect(() => {
+    let alive = true;
+    const load = async () => {
+      try {
+        const c = await fetchCoord();
+        if (alive) setSlot({ token: c.token, expiresAt: c.expiresAt });
+      } catch {
+        /* ignore */
+      }
+    };
+    load();
+    const id = window.setInterval(load, 25_000);
+    return () => {
+      alive = false;
+      window.clearInterval(id);
+    };
+  }, [fetchCoord]);
+
+  useEffect(() => {
+    if (!slot) return;
+    const tick = () => setCountdown(Math.max(0, Math.floor((slot.expiresAt - Date.now()) / 1000)));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [slot]);
+
+  const pct = Math.min(100, (state.score / 100) * 100);
+  const critical = state.score >= 80;
+
+  return (
+    <section className="mt-8 rounded-xl border border-primary/30 bg-primary/5 p-6">
+      <div className="mb-4 flex items-center gap-3">
+        <ShieldAlert className={`h-5 w-5 ${critical ? "text-destructive" : "text-primary"}`} />
+        <h2 className="text-lg font-semibold text-foreground">
+          Connecting Sandbox Guard — Live Status
+        </h2>
+      </div>
+      <div className="grid gap-6 md:grid-cols-3">
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+            Rotating Coordinate
+          </div>
+          <div className="mt-2 font-mono text-sm text-primary">
+            {slot ? `${slot.token.slice(0, 12)}…` : "loading…"}
+          </div>
+          <div className="mt-1 text-xs text-muted-foreground">
+            expires in {countdown}s
+          </div>
+        </div>
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+            Anomaly Score
+          </div>
+          <div className="mt-2 text-sm text-foreground">
+            {state.score} / 100
+          </div>
+          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+            <div
+              className={`h-full transition-all ${critical ? "bg-destructive" : "bg-primary"}`}
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+        </div>
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+            Last Signal
+          </div>
+          <div className="mt-2 font-mono text-xs text-muted-foreground">
+            {state.lastReason ?? "—"}
+          </div>
+          <button
+            type="button"
+            onClick={reset}
+            className="mt-2 text-[11px] text-primary underline-offset-2 hover:underline"
+          >
+            reset counter
+          </button>
+        </div>
+      </div>
+      <p className="mt-4 text-xs text-muted-foreground">
+        Pillars: Clean Variable Sandboxing · Interaction Heuristics · Rotating Coordinates ·
+        New-Refresh Collapse. Threshold ≥ 100 triggers full session teardown and hard reload
+        with fresh coordinates.
+      </p>
+    </section>
   );
 }
 
