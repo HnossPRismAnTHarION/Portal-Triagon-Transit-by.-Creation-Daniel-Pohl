@@ -24,7 +24,7 @@ const payloadSchema = z.object({
 });
 
 export const sandboxHandshake = createServerFn({ method: "POST" })
-  .inputValidator((raw: unknown) => raw)
+  .validator((raw: unknown) => raw)
   .handler(async ({ data }) => {
     const result = sandboxValidate(data, payloadSchema);
     if (!result.ok || !result.data) {
