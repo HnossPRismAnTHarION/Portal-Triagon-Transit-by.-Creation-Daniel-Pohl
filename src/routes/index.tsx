@@ -4,10 +4,14 @@ import { SiteFooter } from "@/components/site-footer";
 import { TriagonBanner } from "@/components/triagon-logo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import aetherCrest from "@/assets/worldbankeyes-aether.png.asset.json";
+import moneyCardFront from "@/assets/moneycard-front.png.asset.json";
+import moneyCardBack from "@/assets/moneycard-back.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Landing,
 });
+
 
 const institutions = [
   { name: "NATO", url: "https://www.nato.int" },
@@ -105,6 +109,76 @@ function Landing() {
           ))}
         </div>
       </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_1.2fr]">
+          <div className="flex justify-center">
+            <img
+              src={aetherCrest.url}
+              alt="World BankEyes AeTHer — sovereign crest"
+              className="w-full max-w-sm rounded-2xl border border-border/60 shadow-[0_0_80px_-20px_oklch(0.78_0.18_220/0.55)]"
+            />
+          </div>
+          <div>
+            <div className="text-xs uppercase tracking-[0.35em] text-primary">World BankEyes · AeTHer</div>
+            <h2 className="mt-3 text-3xl font-semibold text-foreground glow-text md:text-4xl">
+              The Sovereign Seal of Transparent Value
+            </h2>
+            <p className="mt-4 max-w-xl text-sm text-muted-foreground md:text-base">
+              An EU-anchored emblem for the AeTHer settlement layer — where audit,
+              custody and civic pledge converge. Cast in guardian silver and gold,
+              carrying the stars of the Union as a mark of shared trust.
+            </p>
+            <ul className="mt-6 space-y-2 text-sm text-muted-foreground">
+              <li>• Sovereign-grade custody & attestation</li>
+              <li>• Cross-institutional settlement ceremony</li>
+              <li>• Bound to the Giving 4th civic pledge</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <div className="text-xs uppercase tracking-[0.35em] text-primary">MoneyCard — Ceremonial Instrument</div>
+        <h2 className="mt-3 text-3xl font-semibold text-foreground glow-text md:text-4xl">
+          Front & Reverse of the Triagon MoneyCard
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm text-muted-foreground md:text-base">
+          A visual manifest of the pledge instrument — celestial obverse for the
+          bearer, guardian reverse for the signatory. Renderings are ceremonial;
+          numbers are illustrative only.
+        </p>
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <Card className="panel overflow-hidden p-0">
+            <img
+              src={moneyCardFront.url}
+              alt="Triagon MoneyCard — front"
+              className="w-full object-cover"
+            />
+            <div className="p-5">
+              <div className="text-xs uppercase tracking-[0.3em] text-primary">Obverse</div>
+              <div className="mt-1 text-sm text-muted-foreground">
+                Crown, cross and celestial gate — the bearer's covenant.
+              </div>
+            </div>
+          </Card>
+          <Card className="panel overflow-hidden p-0">
+            <img
+              src={moneyCardBack.url}
+              alt="Triagon MoneyCard — reverse"
+              className="w-full object-cover"
+            />
+            <div className="p-5">
+              <div className="text-xs uppercase tracking-[0.3em] text-primary">Reverse</div>
+              <div className="mt-1 text-sm text-muted-foreground">
+                EU flag, guardian sigil and authorized signature strip.
+              </div>
+            </div>
+          </Card>
+        </div>
+      </section>
+
+
 
       <section className="mx-auto max-w-6xl px-4 py-14">
         <Card className="panel p-8 md:p-10">
