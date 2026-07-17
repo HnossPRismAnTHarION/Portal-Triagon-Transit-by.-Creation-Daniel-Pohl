@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Github } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import bannerAsset from "@/assets/triagon-banner.png.asset.json";
+import bannerAsset from "@/assets/triagon-banner.png";
 import { appendHandshakeToUrl } from "@/lib/peace-handshake";
 import { issuePeaceHandshake } from "@/lib/peace-handshake.functions";
 
@@ -51,7 +51,7 @@ export function SiteNav() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link to="/" className="flex items-center gap-3">
           <img
-            src={bannerAsset.url}
+            src={bannerAsset}
             alt="Triagon Transit"
             className="h-9 w-9 rounded object-cover"
             style={{ objectPosition: "12% center" }}
