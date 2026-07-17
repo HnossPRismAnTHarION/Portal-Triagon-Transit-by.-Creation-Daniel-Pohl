@@ -8,6 +8,12 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 
+const httpUrl = z
+  .string()
+  .trim()
+  .url()
+  .refine((v) => /^https?:\/\//i.test(v), { message: "Links must start with http:// or https://" });
+
 const schema = z.object({
   submitter_name: z.string().trim().min(1).max(120),
   submitter_email: z.string().trim().email().max(255),
@@ -15,7 +21,20 @@ const schema = z.object({
   tax_reference: z.string().trim().max(120).optional().or(z.literal("")),
   project_name: z.string().trim().min(1).max(200),
   message: z.string().trim().max(2000).optional().or(z.literal("")),
-  links: z.string().trim().max(1000).optional().or(z.literal("")),
+  links: z
+    .string()
+    .trim()
+    .max(1000)
+    .optional()
+    .or(z.literal(""))
+    .refine(
+      (v) => {
+        if (!v) return true;
+        const parts = v.split(/\s+/).map((s) => s.trim()).filter(Boolean);
+        return parts.every((p) => httpUrl.safeParse(p).success);
+      },
+      { message: "Only http(s) links are allowed" },
+    ),
 });
 
 type Props = { type: "partner" | "corporation"; title: string; subtitle: string };
