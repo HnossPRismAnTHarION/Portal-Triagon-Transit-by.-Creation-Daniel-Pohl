@@ -66,7 +66,7 @@ export function RequestForm({ type, title, subtitle }: Props) {
     const links = (parsed.data.links || "")
       .split(/\s+/)
       .map((s) => s.trim())
-      .filter(Boolean);
+      .filter((s) => /^https?:\/\//i.test(s));
     const { data, error } = await supabase
       .from("requests")
       .insert({
