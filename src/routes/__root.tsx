@@ -13,7 +13,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "sonner";
-import LoginGate from "@/components/login-gate";
 import { useSandboxGuard } from "@/hooks/use-sandbox-guard";
 
 function NotFoundComponent() {
