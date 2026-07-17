@@ -140,10 +140,46 @@ function Landing() {
             </ul>
           </div>
         </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+          {[
+            { src: aetherCrest.url, label: "AeTHer · Guardian Variant" },
+            { src: aetherCrestAlt.url, label: "AeTHer · Ceremonial Variant" },
+            { src: aetherLogo.url, label: "AeTHer · EU Signet" },
+          ].map((v) => (
+            <figure key={v.label} className="panel overflow-hidden rounded-xl">
+              <img src={v.src} alt={v.label} className="aspect-square w-full object-cover" />
+              <figcaption className="px-4 py-3 text-xs uppercase tracking-[0.25em] text-muted-foreground">
+                {v.label}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <div className="grid items-center gap-8 md:grid-cols-[1.3fr_minmax(0,1fr)]">
+          <img
+            src={classicBanner.url}
+            alt="Triagon Transit — classic banner"
+            className="w-full rounded-xl border border-border/60 shadow-[0_0_60px_-20px_oklch(0.78_0.18_220/0.5)]"
+          />
+          <div>
+            <div className="text-xs uppercase tracking-[0.35em] text-primary">Heritage Mark</div>
+            <h3 className="mt-3 text-2xl font-semibold text-foreground glow-text">
+              Peace! For The World! — Classic Rendering
+            </h3>
+            <p className="mt-3 text-sm text-muted-foreground">
+              The original Triagon Transit banner. Kept alongside the high-tech
+              rendering as a heritage mark for archival and ceremonial contexts.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="text-xs uppercase tracking-[0.35em] text-primary">MoneyCard — Ceremonial Instrument</div>
+
         <h2 className="mt-3 text-3xl font-semibold text-foreground glow-text md:text-4xl">
           Front & Reverse of the Triagon MoneyCard
         </h2>
