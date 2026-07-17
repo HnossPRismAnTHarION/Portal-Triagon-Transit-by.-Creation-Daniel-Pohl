@@ -4,12 +4,12 @@ import { SiteFooter } from "@/components/site-footer";
 import { TriagonBanner, EUUnionCertifiedBadge } from "@/components/triagon-logo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import aetherCrest from "@/assets/worldbankeyes-aether.png.asset.json";
-import aetherCrestAlt from "@/assets/worldbankeyes-crest.png.asset.json";
-import aetherLogo from "@/assets/worldbankeyes-logo.jpg.asset.json";
-import classicBanner from "@/assets/triagon-banner-classic.png.asset.json";
-import moneyCardFront from "@/assets/moneycard-front.png.asset.json";
-import moneyCardBack from "@/assets/moneycard-back.png.asset.json";
+import aetherCrest from "@/assets/worldbankeyes-aether.png";
+import aetherCrestAlt from "@/assets/worldbankeyes-crest.png";
+import aetherLogo from "@/assets/worldbankeyes-logo.jpg";
+import classicBanner from "@/assets/triagon-banner-classic.png";
+import moneyCardFront from "@/assets/moneycard-front.png";
+import moneyCardBack from "@/assets/moneycard-back.png";
 
 
 export const Route = createFileRoute("/")({
@@ -121,7 +121,7 @@ function Landing() {
         <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_1.2fr]">
           <div className="flex justify-center">
             <img
-              src={aetherCrest.url}
+              src={aetherCrest}
               alt="World BankEyes AeTHer — sovereign crest"
               className="w-full max-w-sm rounded-2xl border border-border/60 shadow-[0_0_80px_-20px_oklch(0.78_0.18_220/0.55)]"
             />
@@ -146,9 +146,9 @@ function Landing() {
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
           {[
-            { src: aetherCrest.url, label: "AeTHer · Guardian Variant" },
-            { src: aetherCrestAlt.url, label: "AeTHer · Ceremonial Variant" },
-            { src: aetherLogo.url, label: "AeTHer · EU Signet" },
+            { src: aetherCrest, label: "AeTHer · Guardian Variant" },
+            { src: aetherCrestAlt, label: "AeTHer · Ceremonial Variant" },
+            { src: aetherLogo, label: "AeTHer · EU Signet" },
           ].map((v) => (
             <figure key={v.label} className="panel overflow-hidden rounded-xl">
               <img src={v.src} alt={v.label} className="aspect-square w-full object-cover" />
@@ -163,7 +163,7 @@ function Landing() {
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="grid items-center gap-8 md:grid-cols-[1.3fr_minmax(0,1fr)]">
           <img
-            src={classicBanner.url}
+            src={classicBanner}
             alt="Triagon Transit — classic banner"
             className="w-full rounded-xl border border-border/60 shadow-[0_0_60px_-20px_oklch(0.78_0.18_220/0.5)]"
           />
@@ -194,7 +194,7 @@ function Landing() {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <Card className="panel overflow-hidden p-0">
             <img
-              src={moneyCardFront.url}
+              src={moneyCardFront}
               alt="Triagon MoneyCard — front"
               className="w-full object-cover"
             />
@@ -207,7 +207,7 @@ function Landing() {
           </Card>
           <Card className="panel overflow-hidden p-0">
             <img
-              src={moneyCardBack.url}
+              src={moneyCardBack}
               alt="Triagon MoneyCard — reverse"
               className="w-full object-cover"
             />

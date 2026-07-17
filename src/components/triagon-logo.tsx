@@ -1,5 +1,5 @@
-import bannerAsset from "@/assets/triagon-banner.png.asset.json";
-import heroBannerAsset from "@/assets/triagon-hero-banner.png.asset.json";
+import bannerAsset from "@/assets/triagon-banner.png";
+import heroBannerAsset from "@/assets/triagon-hero-banner.png";
 import { useState, useEffect } from "react";
 
 export function BlinkingStarLogo({ className = "" }: { className?: string }) {
@@ -43,7 +43,7 @@ export function BlinkingStarLogo({ className = "" }: { className?: string }) {
 export function TriagonBanner({ className = "" }: { className?: string }) {
   return (
     <img
-      src={heroBannerAsset.url}
+      src={heroBannerAsset}
       alt="Triagon Transit — Peace for the World"
       className={"w-full max-w-4xl rounded-xl border border-border shadow-[0_0_60px_-15px_oklch(0.78_0.18_220/0.6)] " + className}
     />
@@ -54,7 +54,7 @@ export function TriagonBanner({ className = "" }: { className?: string }) {
 export function TriagonMark({ className = "" }: { className?: string }) {
   return (
     <img
-      src={bannerAsset.url}
+      src={bannerAsset}
       alt="Triagon Transit"
       className={"h-14 w-auto rounded-md " + className}
       style={{ objectFit: "cover", objectPosition: "left center" }}
