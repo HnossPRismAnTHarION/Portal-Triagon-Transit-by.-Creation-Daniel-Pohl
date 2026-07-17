@@ -4,10 +4,14 @@ import { SiteFooter } from "@/components/site-footer";
 import { TriagonBanner } from "@/components/triagon-logo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import aetherCrest from "@/assets/worldbankeyes-aether.png.asset.json";
+import moneyCardFront from "@/assets/moneycard-front.png.asset.json";
+import moneyCardBack from "@/assets/moneycard-back.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Landing,
 });
+
 
 const institutions = [
   { name: "NATO", url: "https://www.nato.int" },
