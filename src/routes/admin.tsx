@@ -249,9 +249,11 @@ function AdminPage() {
                 {detail.links.length > 0 && (
                   <Field label="Links">
                     <ul className="space-y-1">
-                      {detail.links.map((l) => (
-                        <li key={l}><a className="text-primary hover:underline" href={l} target="_blank" rel="noreferrer">{l}</a></li>
-                      ))}
+                      {detail.links
+                        .filter((l) => /^https?:\/\//i.test(l))
+                        .map((l) => (
+                          <li key={l}><a className="text-primary hover:underline" href={l} target="_blank" rel="noreferrer noopener">{l}</a></li>
+                        ))}
                     </ul>
                   </Field>
                 )}
