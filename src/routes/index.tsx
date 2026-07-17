@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
-import { TriagonBanner } from "@/components/triagon-logo";
+import { TriagonBanner, EUUnionCertifiedBadge } from "@/components/triagon-logo";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import aetherCrest from "@/assets/worldbankeyes-aether.png.asset.json";
@@ -65,6 +65,9 @@ function Landing() {
             <Link to="/auth"><Button size="lg">Sign in to Portal</Button></Link>
             <Link to="/request/partner"><Button variant="secondary" size="lg">Partner Request</Button></Link>
             <Link to="/request/corporation"><Button variant="outline" size="lg">Corporation Request</Button></Link>
+          </div>
+          <div className="mt-8 flex justify-center">
+            <EUUnionCertifiedBadge />
           </div>
         </div>
       </section>
