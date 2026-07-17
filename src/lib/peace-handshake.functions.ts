@@ -20,7 +20,7 @@ export const issuePeaceHandshake = createServerFn({ method: "POST" }).handler(
 );
 
 export const verifyPeaceHandshake = createServerFn({ method: "POST" })
-  .inputValidator((data: { token: string }) => {
+  .validator((data: { token: string }) => {
     if (!data || typeof data.token !== "string" || data.token.length > 2048) {
       throw new Error("Invalid token");
     }
