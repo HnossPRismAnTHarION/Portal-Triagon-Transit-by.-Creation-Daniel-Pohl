@@ -150,9 +150,5 @@ function RootInner() {
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);
 
-  return (
-    <LoginGate>
-      <Outlet />
-    </LoginGate>
-  );
+  return <Outlet />;
 }
